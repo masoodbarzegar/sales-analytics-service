@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.db.deps import get_db
 from app.repositories.order_repository import OrderRepository
+from app.schemas.order import OrderResponse
 from app.services.order_fetcher import OrderFetcher
 from app.services.order_processor import OrderProcessor
 
@@ -34,3 +35,9 @@ def sync_orders(db: Session = Depends(get_db)) -> dict:
         "skipped": skipped,
         "total": len(raw_orders),
     }
+
+@router.get("/orders", response_model=list[OrderResponse])
+def list_orders(db: Session = Depends(get_db)) -> list[OrderResponse]:
+    repo = OrderRepository(db)
+    return repo.list_all()
+
