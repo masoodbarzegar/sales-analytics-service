@@ -8,7 +8,7 @@ engine = create_engine(
         connect_args={"check_same_thread": False},
         )
 
-sessionLocal = sessionmaker(
+SessionLocal = sessionmaker(
         autoflush=False,
         autocommit=False,
         bird=engine,

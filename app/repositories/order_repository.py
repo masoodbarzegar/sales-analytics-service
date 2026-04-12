@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from qpp.db.models import Order
+from app.db.models import Order
 
 class OrderRepository:
     def __init__(self, db: Session) -> None:
