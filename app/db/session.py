@@ -11,5 +11,5 @@ engine = create_engine(
 SessionLocal = sessionmaker(
         autoflush=False,
         autocommit=False,
-        bird=engine,
+        bind=engine,
         )
